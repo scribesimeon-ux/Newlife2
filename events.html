@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>New Life AG | Events</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container brand">
+      <div class="logo-wrap">
+        <div class="logo">✝</div>
+        <div class="title">
+          <h1>New Life Assembly of God Church</h1>
+          <p>Our Church is a place called Home, with people we call Family.</p>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="information.html">Pastors & Preachers</a></li>
+          <li><a class="active" href="events.html">Events</a></li>
+          <li><a href="locations.html">Locations</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h2>Church Events Calendar</h2>
+      <p>
+        Browse upcoming and previous events. Click an event date or button to open the event details popup.
+      </p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container events-layout">
+      <section class="calendar" aria-label="Events calendar">
+        <div class="calendar-head">
+          <button id="prevMonth" type="button">◀</button>
+          <strong id="monthLabel">Month Year</strong>
+          <button id="nextMonth" type="button">▶</button>
+        </div>
+        <div class="days" id="calendarGrid"></div>
+      </section>
+
+      <section class="event-list">
+        <h3>Upcoming Events</h3>
+        <div id="upcomingList"></div>
+        <h3>Past Events</h3>
+        <div id="pastList"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="eventModal" class="modal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="close" id="closeModal" aria-label="Close">×</button>
+      <h3 id="modalTitle"></h3>
+      <p class="muted" id="modalDate"></p>
+      <p id="modalBody"></p>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      (C) 2025 New Life Assembly of God Church • Contact Us • Giving
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
