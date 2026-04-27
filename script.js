@@ -47,6 +47,98 @@ const modalTitle = document.getElementById("modalTitle");
 const modalDate = document.getElementById("modalDate");
 const modalBody = document.getElementById("modalBody");
 const closeModal = document.getElementById("closeModal");
+const themeToggle = document.getElementById("themeToggle");
+const galleryGrid = document.getElementById("galleryGrid");
+
+const galleryMedia = [
+  {
+    id: "yt-1",
+    type: "video",
+    source: "YouTube - NEWLIFEAG",
+    title: "Sunday Worship Highlights",
+    date: "2026-04-21",
+    mediaUrl: "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+    thumbUrl: "https://img.youtube.com/vi/aqz-KE-bpKQ/maxresdefault.jpg",
+    postUrl: "https://www.youtube.com/@NEWLIFEAG"
+  },
+  {
+    id: "yt-2",
+    type: "image",
+    source: "YouTube - NEWLIFEAG",
+    title: "Easter Event Stage Photo",
+    date: "2026-04-14",
+    mediaUrl: "https://img.youtube.com/vi/aqz-KE-bpKQ/maxresdefault.jpg",
+    postUrl: "https://www.youtube.com/@NEWLIFEAG"
+  },
+  {
+    id: "ig-1",
+    type: "video",
+    source: "Instagram - newlifeagchurch",
+    title: "Youth Worship Reel",
+    date: "2026-04-19",
+    mediaUrl: "https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+    thumbUrl: "https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1000&q=80",
+    postUrl: "https://www.instagram.com/newlifeagchurch/"
+  },
+  {
+    id: "ig-2",
+    type: "image",
+    source: "Instagram - newlifeagchurch",
+    title: "Care Cell Fellowship Moments",
+    date: "2026-04-10",
+    mediaUrl: "https://images.unsplash.com/photo-1452723312111-3a7d0db0e024?auto=format&fit=crop&w=1200&q=80",
+    postUrl: "https://www.instagram.com/newlifeagchurch/"
+  }
+];
+
+const applyTheme = (theme) => {
+  document.body.setAttribute("data-theme", theme);
+  if (themeToggle) {
+    themeToggle.textContent = theme === "dark" ? "Light Mode" : "Dark Mode";
+  }
+};
+
+const savedTheme = localStorage.getItem("nlag-theme") || "light";
+applyTheme(savedTheme);
+
+if (themeToggle) {
+  themeToggle.addEventListener("click", () => {
+    const currentTheme = document.body.getAttribute("data-theme") || "light";
+    const nextTheme = currentTheme === "light" ? "dark" : "light";
+    applyTheme(nextTheme);
+    localStorage.setItem("nlag-theme", nextTheme);
+  });
+}
+
+if (galleryGrid) {
+  const sortedGallery = [...galleryMedia].sort((a, b) => b.date.localeCompare(a.date));
+  galleryGrid.innerHTML = sortedGallery
+    .map((item) => {
+      const mediaEl =
+        item.type === "video"
+          ? `<video class="gallery-media" controls poster="${item.thumbUrl || ""}">
+              <source src="${item.mediaUrl}" type="video/mp4" />
+              Your browser does not support video playback.
+            </video>`
+          : `<img class="gallery-media" src="${item.mediaUrl}" alt="${item.title}" loading="lazy" />`;
+
+      return `
+        <article class="gallery-item">
+          <div class="gallery-media-wrap">${mediaEl}</div>
+          <div class="content">
+            <span class="badge">${item.source}</span>
+            <h4>${item.title}</h4>
+            <p class="muted">${new Date(item.date).toDateString()}</p>
+            <div class="gallery-actions">
+              <a class="btn-link" href="${item.mediaUrl}" download target="_blank" rel="noopener noreferrer">Download ${item.type}</a>
+              <a class="btn-link" href="${item.postUrl}" target="_blank" rel="noopener noreferrer">Open source</a>
+            </div>
+          </div>
+        </article>
+      `;
+    })
+    .join("");
+}
 
 if (calendarGrid) {
   let currentDate = new Date();
